@@ -1,40 +1,39 @@
 #include <iostream>
-#include "inventory.hpp"
-#include "sales.hpp"
+#include <string>
+#include "sales.cpp"
+using namespace std;
 
 void displayMenu() {
-    std::cout << "\n=== INVENTORY MANAGEMENT SYSTEM ===" << std::endl;
-    std::cout << "1. Add Component" << std::endl;
-    std::cout << "2. Search Component" << std::endl;
-    std::cout << "3. View All Components" << std::endl;
-    std::cout << "4. Delete Component" << std::endl;
-    std::cout << "5. Process Sale" << std::endl;
-    std::cout << "0. Exit" << std::endl;
-    std::cout << "Choose option: ";
+    cout << "\n=== INVENTORY MANAGEMENT SYSTEM ===" << endl;
+    cout << "1. Add Component" << endl;
+    cout << "2. Search Component" << endl;
+    cout << "3. View All Components" << endl;
+    cout << "4. Delete Component" << endl;
+    cout << "5. Process Sale" << endl;
+    cout << "0. Exit" << endl;
+    cout << "Choose option: ";
 }
 
 int getMenuOption() {
-    std::string input;
+    string input;
     while (true) {
         displayMenu();
-        std::getline(std::cin, input);
+        getline(cin, input);
         
         try {
-            int choice = std::stoi(input);
+            int choice = stoi(input);
             if (choice >= 0 && choice <= 5) {
                 return choice;
             } else {
-                std::cout << "Please enter 0-5!" << std::endl;
+                cout << "Please enter 0-5!" << endl;
             }
         } catch (...) {
-            std::cout << "Please enter a valid number!" << std::endl;
+            cout << "Please enter a valid number!" << endl;
         }
     }
 }
 
 int main() {
-
-    
     Inventory inventory;
     Sales sales(&inventory);
     
@@ -49,28 +48,28 @@ int main() {
         
         switch (choice) {
             case 1:
-                std::cout << "[1] ADD COMPONENT\n\n";
+                cout << "[1] ADD COMPONENT\n\n";
                 inventory.addComponent();
                 break;
             case 2:
-                std::cout << "[2] SEARCH COMPONENT\n\n";
+                cout << "[2] SEARCH COMPONENT\n\n";
                 inventory.searchComponent();
                 break;
             case 3:
-                std::cout << "[3] VIEW ALL COMPONENTS\n\n";
+                cout << "[3] VIEW ALL COMPONENTS\n\n";
                 inventory.displayAll();
                 break;
             case 4:
-                std::cout << "[4] DELETE COMPONENT\n\n";
+                cout << "[4] DELETE COMPONENT\n\n";
                 inventory.deleteComponent();
                 break;
             case 5:
-                std::cout << "[5] PROCESS SALES\n\n";
+                cout << "[5] PROCESS SALES\n\n";
                 sales.processSale();
                 break;
             case 0:
                 inventory.saveToFile("component_list.txt");
-                std::cout << "Data saved. Goodbye!" << std::endl;
+                cout << "Data saved. Goodbye!" << endl;
                 break;
         }
         

@@ -1,40 +1,81 @@
-#include "component.hpp"
+#include <string>
 #include <algorithm>
 #include <cctype>
+using namespace std;
 
-Component::Component(const std::string &name, int quantity, float price)
-    : name(name), quantity(quantity), price(price), next(nullptr) {}
-
-std::string Component::getName() const { return name; }
-void Component::setName(const std::string &newName) { name = newName; }
-int Component::getQuantity() const { return quantity; }
-void Component::setQuantity(int newQuantity) { quantity = newQuantity; }
-float Component::getPrice() const { return price; }
-void Component::setPrice(float newPrice) { price = newPrice; }
-Component *Component::getNext() const { return next; }
-void Component::setNext(Component *nextNode) { next = nextNode; }
-
-bool Component::isValidName(const std::string &name)
+class Component
 {
-    if (name.empty() || name.length() > 25)
-        return false;
-    return std::all_of(name.begin(), name.end(), [](char c)
-                       { return std::isalpha(c) || std::isspace(c); });
-}
+private:
+    string name;
+    int quantity;
+    float price;
+    Component *next;
 
-bool Component::isValidQuantity(int quantity)
-{
-    return quantity >= 0 && quantity <= 32767;
-}
+public:
+    Component(const string &name = "", int quantity = 0, float price = 0.0f)
+    {
+        this->name = name;
+        this->quantity = quantity;
+        this->price = price;
+        next = nullptr;
+    }
 
-bool Component::isValidPrice(float price)
-{
-    return price >= 0.0f && price < 1000000.0f;
-}
+    // Getters and Setters
+    string getName()
+    {
+        return name;
+    }
+    void setName(const string &newName)
+    {
+        name = newName;
+    }
+    int getQuantity()
+    {
+        return quantity;
+    }
+    void setQuantity(int newQuantity)
+    {
+        quantity = newQuantity;
+    }
+    float getPrice()
+    {
+        return price;
+    }
+    void setPrice(float newPrice)
+    {
+        price = newPrice;
+    }
+    Component *getNext()
+    {
+        return next;
+    }
+    void setNext(Component *nextNode)
+    {
+        next = nextNode;
+    }
 
-std::string Component::toUpperCase(const std::string &str)
-{
-    std::string result = str;
-    std::transform(result.begin(), result.end(), result.begin(), ::toupper);
-    return result;
-}
+    // Validation methods
+    static bool isValidName(const string &name)
+    {
+        if (name.empty() || name.length() > 25)
+            return false;
+        return all_of(name.begin(), name.end(), [](char c)
+                      { return isalpha(c) || isspace(c); });
+    }
+    static bool isValidQuantity(int quantity)
+    {
+        return quantity >= 0 && quantity <= 32767;
+    }
+    static bool isValidPrice(float price)
+    {
+        return price >= 0.0f && price < 1000000.0f;
+    }
+
+    // Utility
+    static string toUpperCase(const string &str)
+    {
+        string result = str;
+        transform(result.begin(), result.end(), result.begin(), ::toupper);
+        return result;
+    }
+};
